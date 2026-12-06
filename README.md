@@ -32,6 +32,8 @@ HPS/DPS averages one cast over the time it takes to deliver its healing or damag
 
 Rates use the current cast time when available and otherwise use the rank’s base timing. Missile Barrage halves the channel time for Arcane Missiles. If WoW restricts access to the proc, its DPS row stays blank. Arcane Wrath includes the contribution from maximum mana, and Consecration shows all eight pulses on one enemy.
 
+Priest Shadow damage includes Darkness and active Shadowform. Twin Disciplines applies to Shadow Word: Death, Shadow Word: Pain, Devouring Plague, and Mind Flay according to the client’s spell masks. Estimates refresh when you learn spells, commit talents, change forms or replace actions. Each button uses its actual spell ID, preserving deliberately selected lower ranks. SpellStats does not change native tooltip text. If Shadowform’s current aura state is restricted, the affected damage rows stay blank until it can be read again.
+
 ## License
 
 SpellStats code is licensed under [Apache 2.0](LICENSE). For bundled components, see the [SomethingNeedDoing license](https://github.com/elithrar/spellstats/blob/main/SpellStats/Libs/SomethingNeedDoing/LICENSE) and [spell data notice](https://github.com/elithrar/spellstats/blob/main/SpellStats/THIRD-PARTY.txt). The [release tooling](https://github.com/elithrar/spellstats/blob/main/tools/XPISLAND-LICENSE.txt) uses the BSD 3-Clause license.

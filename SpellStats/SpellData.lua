@@ -117,12 +117,12 @@ ns.SpellData = {
     [19241] = {kind="heal", school=2, level=42, cast=0, gcd=1.5, components={{low=781.0766, high=930.9234, sp=0.429, perLevel=6.4, baseLevel=42, maxLevel=48}}}, -- Desperate Prayer 5
     [19242] = {kind="heal", school=2, level=50, cast=0, gcd=1.5, components={{low=1046.087, high=1239.913, sp=0.429, perLevel=7.4, baseLevel=50, maxLevel=56}}}, -- Desperate Prayer 6
     [19243] = {kind="heal", school=2, level=58, cast=0, gcd=1.5, components={{low=1268.948, high=1497.052, sp=0.429, perLevel=8.2, baseLevel=58, maxLevel=64}}}, -- Desperate Prayer 7
-    [2944] = {kind="damage", school=6, level=20, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=16, high=16, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 1
-    [19276] = {kind="damage", school=6, level=28, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=29, high=29, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 2
-    [19277] = {kind="damage", school=6, level=36, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=43, high=43, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 3
-    [19278] = {kind="damage", school=6, level=44, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=61, high=61, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 4
-    [19279] = {kind="damage", school=6, level=52, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=82, high=82, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 5
-    [19280] = {kind="damage", school=6, level=60, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=106, high=106, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 6
+    [2944] = {kind="damage", school=6, level=20, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=16, high=16, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 1
+    [19276] = {kind="damage", school=6, level=28, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=29, high=29, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 2
+    [19277] = {kind="damage", school=6, level=36, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=43, high=43, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 3
+    [19278] = {kind="damage", school=6, level=44, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=61, high=61, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 4
+    [19279] = {kind="damage", school=6, level=52, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=82, high=82, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 5
+    [19280] = {kind="damage", school=6, level=60, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=24, healDuration=24, components={{low=106, high=106, ticks=8, sp=0.1, leech=1}}}, -- Devouring Plague 6
     [1277370] = {kind="heal", school=2, level=10, cast=0, gcd=1.5, components={{low=131.3553, high=166.6447, sp=0.429, perLevel=2.4, baseLevel=10, maxLevel=16}}}, -- Divine Grace 1
     [1277371] = {kind="heal", school=2, level=18, cast=0, gcd=1.5, components={{low=246.898, high=305.102, sp=0.429, perLevel=3.4, baseLevel=18, maxLevel=24}}}, -- Divine Grace 2
     [1277372] = {kind="heal", school=2, level=26, cast=0, gcd=1.5, components={{low=413.5879, high=502.4121, sp=0.429, perLevel=4.5, baseLevel=26, maxLevel=32}}}, -- Divine Grace 3
@@ -416,22 +416,22 @@ ns.SpellData = {
     [13542] = {kind="heal", school=4, level=44, cast=0, gcd=1.5, channel=5, components={{low=142, high=142, ticks=5, sp=0.2}}}, -- Mend Pet 5
     [13543] = {kind="heal", school=4, level=52, cast=0, gcd=1.5, channel=5, components={{low=189, high=189, ticks=5, sp=0.2}}}, -- Mend Pet 6
     [13544] = {kind="heal", school=4, level=60, cast=0, gcd=1.5, channel=5, components={{low=245, high=245, ticks=5, sp=0.2}}}, -- Mend Pet 7
-    [8092] = {kind="damage", school=6, level=10, cast=1.5, gcd=1.5, components={{low=37.09756, high=40.90244, sp=0.429, perLevel=0.6, baseLevel=10, maxLevel=15}}}, -- Mind Blast 1
-    [8102] = {kind="damage", school=6, level=16, cast=1.5, gcd=1.5, components={{low=65.28, high=70.72, sp=0.429, perLevel=0.9, baseLevel=16, maxLevel=21}}}, -- Mind Blast 2
-    [8103] = {kind="damage", school=6, level=22, cast=1.5, gcd=1.5, components={{low=97.51724, high=104.4828, sp=0.429, perLevel=1.1, baseLevel=22, maxLevel=27}}}, -- Mind Blast 3
-    [8104] = {kind="damage", school=6, level=28, cast=1.5, gcd=1.5, components={{low=146.6105, high=155.3895, sp=0.429, perLevel=1.4, baseLevel=28, maxLevel=33}}}, -- Mind Blast 4
-    [8105] = {kind="damage", school=6, level=34, cast=1.5, gcd=1.5, components={{low=189.875, high=202.125, sp=0.429, perLevel=1.6, baseLevel=34, maxLevel=39}}}, -- Mind Blast 5
-    [8106] = {kind="damage", school=6, level=40, cast=1.5, gcd=1.5, components={{low=249.9375, high=266.0625, sp=0.429, perLevel=1.9, baseLevel=40, maxLevel=45}}}, -- Mind Blast 6
-    [10945] = {kind="damage", school=6, level=46, cast=1.5, gcd=1.5, components={{low=314.8989, high=333.1011, sp=0.429, perLevel=2.1, baseLevel=46, maxLevel=51}}}, -- Mind Blast 7
-    [10946] = {kind="damage", school=6, level=52, cast=1.5, gcd=1.5, components={{low=393.8787, high=416.1213, sp=0.429, perLevel=2.4, baseLevel=52, maxLevel=57}}}, -- Mind Blast 8
-    [10947] = {kind="damage", school=6, level=58, cast=1.5, gcd=1.5, components={{low=471.8665, high=498.1335, sp=0.429, perLevel=2.6, baseLevel=58, maxLevel=63}}}, -- Mind Blast 9
-    [15407] = {kind="damage", school=6, level=20, cast=0, gcd=1.5, channel=3, components={{low=21, high=21, ticks=3, sp=0.167}}}, -- Mind Flay 1
-    [17311] = {kind="damage", school=6, level=28, cast=0, gcd=1.5, channel=3, components={{low=34, high=34, ticks=3, sp=0.167}}}, -- Mind Flay 2
-    [17312] = {kind="damage", school=6, level=36, cast=0, gcd=1.5, channel=3, components={{low=51, high=51, ticks=3, sp=0.167}}}, -- Mind Flay 3
-    [17313] = {kind="damage", school=6, level=44, cast=0, gcd=1.5, channel=3, components={{low=75, high=75, ticks=3, sp=0.167}}}, -- Mind Flay 4
-    [17314] = {kind="damage", school=6, level=52, cast=0, gcd=1.5, channel=3, components={{low=98, high=98, ticks=3, sp=0.167}}}, -- Mind Flay 5
-    [18807] = {kind="damage", school=6, level=60, cast=0, gcd=1.5, channel=3, components={{low=130, high=130, ticks=3, sp=0.167}}}, -- Mind Flay 6
-    [431655] = {kind="damage", school=5, schools={5, 6}, ranked=false, cast=1.5, gcd=1.5, components={{low=1.22, high=1.42, sp=0.429, curve={9.456667, 0.635108, 0.039063}}}}, -- Mind Spike
+    [8092] = {kind="damage", school=6, level=10, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=37.09756, high=40.90244, sp=0.429, perLevel=0.6, baseLevel=10, maxLevel=15}}}, -- Mind Blast 1
+    [8102] = {kind="damage", school=6, level=16, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=65.28, high=70.72, sp=0.429, perLevel=0.9, baseLevel=16, maxLevel=21}}}, -- Mind Blast 2
+    [8103] = {kind="damage", school=6, level=22, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=97.51724, high=104.4828, sp=0.429, perLevel=1.1, baseLevel=22, maxLevel=27}}}, -- Mind Blast 3
+    [8104] = {kind="damage", school=6, level=28, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=146.6105, high=155.3895, sp=0.429, perLevel=1.4, baseLevel=28, maxLevel=33}}}, -- Mind Blast 4
+    [8105] = {kind="damage", school=6, level=34, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=189.875, high=202.125, sp=0.429, perLevel=1.6, baseLevel=34, maxLevel=39}}}, -- Mind Blast 5
+    [8106] = {kind="damage", school=6, level=40, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=249.9375, high=266.0625, sp=0.429, perLevel=1.9, baseLevel=40, maxLevel=45}}}, -- Mind Blast 6
+    [10945] = {kind="damage", school=6, level=46, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=314.8989, high=333.1011, sp=0.429, perLevel=2.1, baseLevel=46, maxLevel=51}}}, -- Mind Blast 7
+    [10946] = {kind="damage", school=6, level=52, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=393.8787, high=416.1213, sp=0.429, perLevel=2.4, baseLevel=52, maxLevel=57}}}, -- Mind Blast 8
+    [10947] = {kind="damage", school=6, level=58, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=471.8665, high=498.1335, sp=0.429, perLevel=2.6, baseLevel=58, maxLevel=63}}}, -- Mind Blast 9
+    [15407] = {kind="damage", school=6, level=20, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, channel=3, components={{low=21, high=21, ticks=3, sp=0.167}}}, -- Mind Flay 1
+    [17311] = {kind="damage", school=6, level=28, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, channel=3, components={{low=34, high=34, ticks=3, sp=0.167}}}, -- Mind Flay 2
+    [17312] = {kind="damage", school=6, level=36, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, channel=3, components={{low=51, high=51, ticks=3, sp=0.167}}}, -- Mind Flay 3
+    [17313] = {kind="damage", school=6, level=44, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, channel=3, components={{low=75, high=75, ticks=3, sp=0.167}}}, -- Mind Flay 4
+    [17314] = {kind="damage", school=6, level=52, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, channel=3, components={{low=98, high=98, ticks=3, sp=0.167}}}, -- Mind Flay 5
+    [18807] = {kind="damage", school=6, level=60, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, channel=3, components={{low=130, high=130, ticks=3, sp=0.167}}}, -- Mind Flay 6
+    [431655] = {kind="damage", school=5, schools={5, 6}, ranked=false, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, components={{low=1.22, high=1.42, sp=0.429, curve={9.456667, 0.635108, 0.039063}}}}, -- Mind Spike
     [425339] = {kind="damage", school=3, ranked=false, cast=0, gcd=1.5, components={{low=0.72, high=1.08, sp=0.143, curve={7.583798, 0.471881, 0.036599}, ap=0.05}}}, -- Molten Blast
     [8921] = {kind="damage", school=7, level=4, cast=0, gcd=1.5, damageDuration=9, components={{low=4, high=4, ticks=3, sp=0.13}, {low=7, high=9, sp=0.15, perLevel=0.5, baseLevel=4, maxLevel=9}}}, -- Moonfire 1
     [8924] = {kind="damage", school=7, level=10, cast=0, gcd=1.5, damageDuration=12, components={{low=6, high=6, ticks=4, sp=0.13}, {low=11.26667, high=14.73333, sp=0.15, perLevel=0.8, baseLevel=10, maxLevel=15}}}, -- Moonfire 2
@@ -555,19 +555,19 @@ ns.SpellData = {
     [11660] = {kind="damage", school=6, level=52, cast=3, gcd=1.5, components={{low=180.4724, high=201.5276, sp=0.857, perLevel=1.6, baseLevel=52, maxLevel=57}}}, -- Shadow Bolt 8
     [11661] = {kind="damage", school=6, level=60, cast=3, gcd=1.5, components={{low=237.4324, high=264.5676, sp=0.857, perLevel=1.8, baseLevel=60, maxLevel=65}}}, -- Shadow Bolt 9
     [25307] = {kind="damage", school=6, level=60, cast=3, gcd=1.5, components={{low=253.2863, high=282.7137, sp=0.857, perLevel=1.9, baseLevel=60, maxLevel=65}}}, -- Shadow Bolt 10
-    [401955] = {kind="damage", school=6, ranked=false, cast=0, gcd=1.5, components={{low=3.2, high=3.72, sp=0.429, curve={9.456667, 0.635108, 0.039063}}}}, -- Shadow Word: Death
-    [1309595] = {kind="damage", school=6, level=32, cast=0, gcd=1.5, components={{low=286.0763, high=303.9238, sp=0.429, perLevel=1.5, baseLevel=32, maxLevel=37}}}, -- Shadow Word: Death 1
-    [1309633] = {kind="damage", school=6, level=40, cast=0, gcd=1.5, components={{low=358.8075, high=381.1925, sp=0.429, perLevel=1.9, baseLevel=40, maxLevel=45}}}, -- Shadow Word: Death 2
-    [1309635] = {kind="damage", school=6, level=48, cast=0, gcd=1.5, components={{low=390.8093, high=415.1908, sp=0.429, perLevel=2.2, baseLevel=48, maxLevel=53}}}, -- Shadow Word: Death 3
-    [1309636] = {kind="damage", school=6, level=56, cast=0, gcd=1.5, components={{low=434.448, high=461.552, sp=0.429, perLevel=2.5, baseLevel=56, maxLevel=61}}}, -- Shadow Word: Death 4
-    [589] = {kind="damage", school=6, level=4, cast=0, gcd=1.5, damageDuration=18, components={{low=5, high=5, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 1
-    [594] = {kind="damage", school=6, level=10, cast=0, gcd=1.5, damageDuration=18, components={{low=10, high=10, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 2
-    [970] = {kind="damage", school=6, level=18, cast=0, gcd=1.5, damageDuration=18, components={{low=18, high=18, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 3
-    [992] = {kind="damage", school=6, level=26, cast=0, gcd=1.5, damageDuration=18, components={{low=30, high=30, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 4
-    [2767] = {kind="damage", school=6, level=34, cast=0, gcd=1.5, damageDuration=18, components={{low=48, high=48, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 5
-    [10892] = {kind="damage", school=6, level=42, cast=0, gcd=1.5, damageDuration=18, components={{low=71, high=71, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 6
-    [10893] = {kind="damage", school=6, level=50, cast=0, gcd=1.5, damageDuration=18, components={{low=97, high=97, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 7
-    [10894] = {kind="damage", school=6, level=58, cast=0, gcd=1.5, damageDuration=18, components={{low=127, high=127, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 8
+    [401955] = {kind="damage", school=6, ranked=false, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, components={{low=3.2, high=3.72, sp=0.429, curve={9.456667, 0.635108, 0.039063}}}}, -- Shadow Word: Death
+    [1309595] = {kind="damage", school=6, level=32, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, components={{low=286.0763, high=303.9238, sp=0.429, perLevel=1.5, baseLevel=32, maxLevel=37}}}, -- Shadow Word: Death 1
+    [1309633] = {kind="damage", school=6, level=40, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, components={{low=358.8075, high=381.1925, sp=0.429, perLevel=1.9, baseLevel=40, maxLevel=45}}}, -- Shadow Word: Death 2
+    [1309635] = {kind="damage", school=6, level=48, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, components={{low=390.8093, high=415.1908, sp=0.429, perLevel=2.2, baseLevel=48, maxLevel=53}}}, -- Shadow Word: Death 3
+    [1309636] = {kind="damage", school=6, level=56, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, components={{low=434.448, high=461.552, sp=0.429, perLevel=2.5, baseLevel=56, maxLevel=61}}}, -- Shadow Word: Death 4
+    [589] = {kind="damage", school=6, level=4, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=18, components={{low=5, high=5, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 1
+    [594] = {kind="damage", school=6, level=10, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=18, components={{low=10, high=10, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 2
+    [970] = {kind="damage", school=6, level=18, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=18, components={{low=18, high=18, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 3
+    [992] = {kind="damage", school=6, level=26, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=18, components={{low=30, high=30, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 4
+    [2767] = {kind="damage", school=6, level=34, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=18, components={{low=48, high=48, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 5
+    [10892] = {kind="damage", school=6, level=42, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=18, components={{low=71, high=71, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 6
+    [10893] = {kind="damage", school=6, level=50, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=18, components={{low=97, high=97, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 7
+    [10894] = {kind="damage", school=6, level=58, damageTalents={15259, 1225132}, shadowform=true, cast=0, gcd=1.5, damageDuration=18, components={{low=127, high=127, ticks=6, sp=0.2}}}, -- Shadow Word: Pain 8
     [17877] = {kind="damage", school=6, level=20, cast=0, gcd=1.5, components={{low=61.74194, high=70.25806, sp=0.429, perLevel=0.9, baseLevel=20, maxLevel=24}}}, -- Shadowburn 1
     [18867] = {kind="damage", school=6, level=24, cast=0, gcd=1.5, components={{low=74.79675, high=85.20325, sp=0.429, perLevel=1, baseLevel=24, maxLevel=30}}}, -- Shadowburn 2
     [18868] = {kind="damage", school=6, level=32, cast=0, gcd=1.5, components={{low=110.8485, high=125.1515, sp=0.429, perLevel=1.3, baseLevel=32, maxLevel=38}}}, -- Shadowburn 3
@@ -610,9 +610,9 @@ ns.SpellData = {
     [8918] = {kind="heal", school=4, level=40, cast=0, gcd=1.5, channel=10, components={{low=129, high=129, ticks=5, sp=0.067, perLevel=0.7, baseLevel=40, maxLevel=46}}}, -- Tranquility 2
     [9862] = {kind="heal", school=4, level=50, cast=0, gcd=1.5, channel=10, components={{low=196, high=196, ticks=5, sp=0.067, perLevel=0.9, baseLevel=50, maxLevel=56}}}, -- Tranquility 3
     [9863] = {kind="heal", school=4, level=60, cast=0, gcd=1.5, channel=10, components={{low=285, high=285, ticks=5, sp=0.067, perLevel=1, baseLevel=60, maxLevel=66}}}, -- Tranquility 4
-    [402668] = {kind="damage", school=6, ranked=false, cast=1.5, gcd=1.5, damageDuration=15, components={{low=0.65, high=0.65, ticks=5, sp=0.167, curve={9.456667, 0.635108, 0.039063}}}}, -- Vampiric Touch
+    [402668] = {kind="damage", school=6, ranked=false, damageTalents={15259}, shadowform=true, cast=1.5, gcd=1.5, damageDuration=15, components={{low=0.65, high=0.65, ticks=5, sp=0.167, curve={9.456667, 0.635108, 0.039063}}}}, -- Vampiric Touch
     [402927] = {kind="damage", school=1, ranked=false, cast=0, gcd=1.5, components={{low=1, high=1, ap=0.15}, {kind="heal", low=0, high=0, health=0.1}}}, -- Victory Rush
-    [425204] = {kind="damage", school=6, ranked=false, cast=0, gcd=1.5, damageDuration=18, components={{low=1.29, high=1.29, ticks=6, sp=0.166, curve={9.456667, 0.635108, 0.039063}}}}, -- Void Plague
+    [425204] = {kind="damage", school=6, ranked=false, damageTalents={15259}, shadowform=true, cast=0, gcd=1.5, damageDuration=18, components={{low=1.29, high=1.29, ticks=6, sp=0.166, curve={9.456667, 0.635108, 0.039063}}}}, -- Void Plague
     [408120] = {kind="heal", school=4, level=40, cast=3, gcd=1.5, healDuration=7, components={{low=40, high=40, ticks=7, sp=0.066, perLevel=1, baseLevel=40, maxLevel=48}}}, -- Wild Growth 1
     [1238214] = {kind="heal", school=4, level=50, cast=3, gcd=1.5, healDuration=7, components={{low=60, high=60, ticks=7, sp=0.066, perLevel=1.3, baseLevel=50, maxLevel=58}}}, -- Wild Growth 2
     [1238215] = {kind="heal", school=4, level=60, cast=3, gcd=1.5, healDuration=7, components={{low=97, high=97, ticks=7, sp=0.066, perLevel=1.6, baseLevel=60, maxLevel=68}}}, -- Wild Growth 3
