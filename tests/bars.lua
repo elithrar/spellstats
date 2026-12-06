@@ -600,4 +600,118 @@ assert(not next(timers), "a readable unrelated aura needs no bar update")
 events.UNIT_AURA(secret)
 frame()
 assert(bottom.value == "24.8" and eabLines[2].value == "24.8")
+
+-- The reported X slot really holds SW:Death rank 2, not an old rank. Model
+-- a 420 unmodified median at level 43; 5/5 Darkness, active Shadowform and
+-- 1/5 Twin Disciplines bring it to 513 (the reported 499-527 midpoint).
+inCombat = false
+local priestLevel, shadowPower = 43, (420 - 370 - 3 * 1.9) / .429
+function UnitLevel() return priestLevel end
+function GetSpellBonusDamage() return shadowPower end
+local darkness, twin, shadowform, stagedTalents = 5, 1, true, false
+local auraRestricted, auraReads = false, 0
+C_Secrets.ShouldSpellAuraBeSecret = function(id) assert(id == 15473); return auraRestricted end
+C_UnitAuras.GetPlayerAuraBySpellID = function(id)
+    assert(id == 15473 and not auraRestricted, "never query a restricted Shadowform aura")
+    auraReads = auraReads + 1
+    return shadowform and {spellId = 15473} or nil
+end
+C_Traits.ConfigHasStagedChanges = function() return stagedTalents end
+C_Traits.GetNodeInfo = function(_, node)
+    local rank = node == 105818 and darkness or node == 105849 and twin or 0
+    return {activeRank = rank, activeEntry = {entryID = node}}
+end
+C_Traits.GetEntryInfo = function(_, entry)
+    return {definitionID = entry == 105849 and 135379 or 987654}
+end
+C_Traits.GetDefinitionInfo = function(id)
+    assert(id == 987654)
+    return {spellID = 15259}
+end
+C_Spell.GetSpellInfo = function() return {castTime = 0} end
+charge = 102
+settings.topStat, settings.bottomStat = "amount", "perMana"
+spells[119], spells[120] = {"spell", 1309633, "spell"}, {"spell", 1309595, "spell"}
+primary.action, EABButton1.currentSlot, EABButton109.currentSlot = 119, 119, 120
+events.SPELLS_CHANGED()
+frame()
+assert(top.value == "513" and bottom.value == "5.03" and eabLines[1].value == "513" and eabLines[2].value == "5.03",
+    "rank 2 amount and DPM include Darkness, active Shadowform and Twin Disciplines")
+assert(customLines[1].value == "424", "an explicit rank 1 slot keeps its own lower magnitude")
+
+-- Only committed talent changes affect the visible numbers. Each legacy
+-- and modern event must invalidate the old magnitude, not just repaint it.
+stagedTalents, twin = true, 5
+events.TRAIT_CONFIG_UPDATED(activeConfig)
+frame()
+assert(top.value == "513", "staged talent edits preserve committed ranks")
+stagedTalents = false
+for _, event in ipairs({"PLAYER_TALENT_UPDATE", "TRAIT_CONFIG_UPDATED", "ACTIVE_TALENT_GROUP_CHANGED", "ACTIVE_COMBAT_CONFIG_CHANGED"}) do
+    twin = twin == 5 and 0 or 5
+    events[event](activeConfig)
+    frame()
+    assert(top.value == (twin == 5 and "534" or "508"), event .. " refreshes instant damage talents")
+end
+darkness, twin = 0, 0
+events.PLAYER_TALENT_UPDATE()
+frame()
+assert(top.value == "462", "removing Darkness does not retain its cached bonus")
+shadowform = false
+events.UPDATE_SHAPESHIFT_FORM()
+frame()
+assert(top.value == "420" and bottom.value == "4.12", "leaving Shadowform removes its multiplier")
+shadowform = true
+events.UNIT_AURA("player")
+frame()
+assert(top.value == "462")
+local readableAuraReads = auraReads
+auraRestricted = true
+events.UNIT_AURA(secret)
+frame()
+assert(top.value == "" and bottom.value == "" and auraReads == readableAuraReads,
+    "unreadable aura state clears damage instead of keeping the previous form")
+auraRestricted, shadowform = false, false
+events.UNIT_AURA("player")
+frame()
+assert(top.value == "420", "readable aura state recovers without a reload")
+
+-- Learning a new rank leaves an intentional lower-rank slot alone. The
+-- native action ID is the authority; SpellStats must never promote by name.
+priestLevel = 48
+spells[119] = {"spell", 1309635, "spell"}
+events.LEARNED_SPELL_IN_SKILL_LINE(1309635, 1, false)
+frame()
+assert(top.value == "447" and eabLines[1].value == "447" and customLines[1].value == "347",
+    "learning rank 3 refreshes the action and preserves rank 1 on another slot")
+spells[119] = {"spell", 1309633, "spell"}
+events.ACTIONBAR_SLOT_CHANGED(119)
+frame()
+assert(top.value == "424", "replacing the slot with rank 2 restores its exact ID")
+charge = 51
+events.ACTIONBAR_SLOT_CHANGED(0)
+frame()
+assert(bottom.value == "8.31", "rebinding the same rank re-reads its cost instead of reusing a stale estimate")
+charge = 102
+spells[119] = {"macro", 1309633, "spell"}
+events.UPDATE_MACROS()
+frame()
+assert(top.value == "424" and bottom.value == "4.15", "resolved macros use the same rank and refreshed cost")
+spells[119] = {"item", 1309633}
+events.ACTIONBAR_SLOT_CHANGED(119)
+frame()
+assert(top.value == "" and bottom.value == "", "a replacement item cannot retain spell stats")
+
+-- Metadata may finish loading for an override that was not in the estimate
+-- cache when the event fired. Queue resolution even for an uncached ID.
+local available = false
+spells[119] = {"spell", 1309633}
+C_Spell.GetOverrideSpell = function(id) if id == 1309633 and not available then return secret end; return id end
+events.ACTIONBAR_SLOT_CHANGED(119)
+frame()
+assert(top.value == "")
+available = true
+events.SPELL_DATA_LOAD_RESULT(1309633, true)
+frame()
+assert(top.value == "424", "an uncached action recovers on data readiness")
+assert(#primary.TextOverlayContainer.labels == 2 and not next(timers), "rank changes reuse labels and leave no idle work")
 print("Action button overlay checks passed.")

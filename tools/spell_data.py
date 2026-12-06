@@ -20,6 +20,8 @@ def lookup(pattern, text, default=None):
 
 heals.update({"Prayer of Mending", "Health Funnel"})
 damage.update("""Wrack|Incinerate|Lava Burst|Ice Lance|Arcane Blast|Chastise|Frostfire Bolt|Chaos Bolt|Arcane Barrage|Mind Spike|Shadow Word: Death|Vampiric Touch|Void Plague|Starsurge|Sunfire|Molten Blast|Arcane Wrath|Conflagrate|Consecration""".split("|"))
+priest_shadow = {"Mind Blast", "Mind Flay", "Mind Spike", "Shadow Word: Pain", "Shadow Word: Death",
+                 "Vampiric Touch", "Void Plague", "Devouring Plague"}
 # Learn levels from the build 70959 trainer data. Advanced Warding's
 # friendly-target replacements occupy the corresponding trained ward ranks.
 ward_levels = {"Fire Ward": (20, 30, 40, 50, 60), "Frost Ward": (22, 32, 42, 52, 60),
@@ -335,6 +337,14 @@ for spell in sorted(book.values(), key=lambda s: (s.name, s.id)):
         record["healTalents"] = [1225132, 14898]  # $twinD * $spiritualH in all three cast tooltips
     if spell.name == "Renew":
         record["healTalents"] = [14908, 1225132, 14898]  # Improved Renew, Twin Disciplines, Spiritual Healing
+    if spell.name in priest_shadow:
+        record["damageTalents"] = [15259]  # Darkness affects every priest Shadow damage spell.
+        # Twin Disciplines' direct mask includes SW:Death (word 1, bit 0x2).
+        # Its periodic mask includes SW:Pain, Devouring Plague and Mind Flay.
+        # Follow those client masks rather than inferring eligibility from cast time.
+        if spell.name in {"Shadow Word: Death", "Shadow Word: Pain", "Devouring Plague", "Mind Flay"}:
+            record["damageTalents"].append(1225132)
+        record["shadowform"] = True  # Only while the Shadowform aura is active.
     if spell.name == "Arcane Missiles":
         record["channelAura"] = 400589  # Missile Barrage shortens the channel and the missile interval
     if spell.name == "Power Word: Shield":

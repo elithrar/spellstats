@@ -414,8 +414,8 @@ end
 function ns.StartBars(owner, ownerScope)
     app, scope = owner, ownerScope
     for _, event in ipairs({
-        "ACTIONBAR_PAGE_CHANGED", "ACTIONBAR_SLOT_CHANGED", "ACTIONBAR_UPDATE_STATE", "UPDATE_BONUS_ACTIONBAR",
-        "UPDATE_OVERRIDE_ACTIONBAR", "SPELL_UPDATE_ICON", "UPDATE_MACROS",
+        "ACTIONBAR_PAGE_CHANGED", "ACTIONBAR_UPDATE_STATE", "UPDATE_BONUS_ACTIONBAR",
+        "UPDATE_OVERRIDE_ACTIONBAR",
         "MODIFIER_STATE_CHANGED", "PLAYER_TARGET_CHANGED", "PLAYER_FOCUS_CHANGED",
         "UPDATE_MOUSEOVER_UNIT", "UPDATE_BINDINGS", "GAME_PAD_ACTIVE_CHANGED", "SPELL_UPDATE_CHARGES",
     }) do
@@ -425,12 +425,13 @@ function ns.StartBars(owner, ownerScope)
         ns.DirtyTalentRanks()
         invalidate()
     end
-    for _, event in ipairs({"SPELLS_CHANGED", "PLAYER_TALENT_UPDATE", "TRAIT_CONFIG_UPDATED", "PLAYER_REGEN_ENABLED"}) do
+    for _, event in ipairs({"SPELLS_CHANGED", "LEARNED_SPELL_IN_SKILL_LINE", "PLAYER_TALENT_UPDATE", "TRAIT_CONFIG_UPDATED", "PLAYER_REGEN_ENABLED"}) do
         listen(event, talentsChanged)
     end
     for _, event in ipairs({
         "PLAYER_DAMAGE_DONE_MODS", "SPELL_POWER_CHANGED", "PLAYER_EQUIPMENT_CHANGED",
         "PLAYER_LEVEL_UP", "PLAYER_REGEN_DISABLED", "ENCOUNTER_START", "ENCOUNTER_END", "UPDATE_SHAPESHIFT_FORM",
+        "ACTIONBAR_SLOT_CHANGED", "SPELL_UPDATE_ICON", "UPDATE_MACROS",
     }) do
         listen(event, invalidate)
     end
@@ -441,7 +442,7 @@ function ns.StartBars(owner, ownerScope)
     listen("ACTIVE_COMBAT_CONFIG_CHANGED", activeTalentsChanged)
     listen("ACTIVE_TALENT_GROUP_CHANGED", activeTalentsChanged)
     local function dataChanged(id)
-        if values.Number(id) and estimates[id] ~= nil then
+        if values.Number(id) then
             estimates[id] = nil
             queueRefresh()
         end

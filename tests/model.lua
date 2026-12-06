@@ -23,6 +23,8 @@ local costs, bloomKnown = nil, false
 C_SpellBook = {IsSpellKnown = function(id) assert(id == 1328621); return bloomKnown end}
 function UnitStat(unit, index) assert(index == 5); return 120, 125, 5, 0 end
 C_Spell = {GetSpellPowerCost = function() return costs end}
+C_Secrets = {ShouldSpellAuraBeSecret = function() return false end}
+C_UnitAuras = {GetPlayerAuraBySpellID = function() return nil end}
 ns.SpellData = {
     [1] = {kind = "heal", level = 10, components = {
         {low = 40, high = 60, sp = 0.5, perLevel = 2, baseLevel = 10, maxLevel = 14},
@@ -484,5 +486,62 @@ for _, unreadable in ipairs({secret, {castTime = secret}, {castTime = -1}, {cast
 end
 C_Spell.GetSpellInfo = nil
 near(ns.Estimate(6063, true).seconds, 3)
+
+-- Damage multipliers apply to every trained rank without changing rank
+-- identity, cost or timing. Twin Disciplines follows the actual direct/DoT
+-- class masks, including Mind Flay; Void Plague's mask is excluded.
+inCombat, level, damage, costs = false, 60, 200, {{type = 0, cost = 102}}
+local darkRank, twinRank, form, restrictedForm = 0, 0, false, false
+C_ClassTalents = {GetActiveConfigID = function() return 42 end}
+C_Traits = {
+    ConfigHasStagedChanges = function() return false end,
+    GetNodeInfo = function(_, node)
+        return {activeRank = node == 105818 and darkRank or node == 105849 and twinRank or 0,
+            activeEntry = {entryID = node}}
+    end,
+    GetEntryInfo = function(_, entry) return {definitionID = entry == 105849 and 135379 or 777} end,
+    GetDefinitionInfo = function(id) assert(id == 777); return {spellID = 15259} end,
+}
+C_Secrets = {ShouldSpellAuraBeSecret = function(id) assert(id == 15473); return restrictedForm end}
+C_UnitAuras = {GetPlayerAuraBySpellID = function(id)
+    assert(id == 15473 and not restrictedForm)
+    return form and {spellId = 15473} or nil
+end}
+local base = {}
+ns.ClearTalentRanks()
+for id, rank in pairs(ns.SpellData) do
+    if rank.shadowform then base[id] = ns.Estimate(id, true) end
+end
+for talentRank = 1, 5 do
+    darkRank, twinRank, form = talentRank, talentRank, true
+    ns.DirtyTalentRanks()
+    for id, original in pairs(base) do
+        local rank, current = ns.SpellData[id], ns.Estimate(id, true)
+        local twinFactor = #rank.damageTalents == 2 and 1 + talentRank / 100 or 1
+        local factor = (1 + 2 * talentRank / 100) * twinFactor * 1.10
+        near(current.damage, original.damage * factor)
+        if original.heal then near(current.heal, original.heal * factor) end -- leech follows damage
+        assert(current.cost == original.cost and current.seconds == original.seconds)
+    end
+end
+assert(#ns.SpellData[15407].damageTalents == 2 and #ns.SpellData[425204].damageTalents == 1)
+restrictedForm = true
+local unavailable = ns.Estimate(1309633)
+assert(unavailable.damage == nil and unavailable.cost == 102)
+restrictedForm = false
+C_UnitAuras.GetPlayerAuraBySpellID = function() return {spellId = secret} end
+assert(ns.Estimate(1309633).damage == nil)
+C_UnitAuras.GetPlayerAuraBySpellID = function() error("aura query unavailable") end
+assert(ns.Estimate(1309633).damage == nil)
+
+-- Reject a node reused by an unrelated definition. An unreadable identity
+-- cannot turn another talent into Darkness, including across configs.
+C_UnitAuras.GetPlayerAuraBySpellID = function() return nil end
+C_Traits.GetDefinitionInfo = function() return {spellID = 999999} end
+ns.ClearTalentRanks()
+near(ns.Estimate(1309633).damage, base[1309633].damage * 1.05)
+C_Traits.GetDefinitionInfo = function() return {spellID = secret} end
+ns.ClearTalentRanks()
+near(ns.Estimate(1309633).damage, base[1309633].damage * 1.05)
 
 print("SpellStats model fixtures passed (" .. count .. " shipped ranks checked)")

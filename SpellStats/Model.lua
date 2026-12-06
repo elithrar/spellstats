@@ -96,6 +96,7 @@ local amountTalents = {
     [14908] = {class = "PRIEST", node = 105866, definition = 135396, 5, 10, 15},     -- Improved Renew
     [1225132] = {class = "PRIEST", node = 105849, definition = 135379, 1, 2, 3, 4, 5}, -- Twin Disciplines
     [14898] = {class = "PRIEST", node = 105852, definition = 135382, 3, 7, 10},       -- Spiritual Healing
+    [15259] = {class = "PRIEST", node = 105818, spell = 15259, 2, 4, 6, 8, 10},      -- Darkness
 }
 
 -- Once the bars subscribe to talent changes, all visible spells can reuse
@@ -141,7 +142,14 @@ local function committedPercent(config, talent)
     if not values.Readable(active) or type(active) ~= "table" or not values.Number(active.entryID) then return end
     local entry = C_Traits.GetEntryInfo(config, active.entryID)
     if values.Readable(entry) and type(entry) == "table" and values.Number(entry.definitionID) then
-        if entry.definitionID ~= talent.definition then return 0 end
+        if talent.definition then
+            if entry.definitionID ~= talent.definition then return 0 end
+        else
+            local definition = C_Traits.GetDefinitionInfo(entry.definitionID)
+            if not values.Readable(definition) or type(definition) ~= "table" or
+                not values.Number(definition.spellID) then return end
+            if definition.spellID ~= talent.spell then return 0 end
+        end
         return talent[rank]
     end
 end
@@ -201,6 +209,18 @@ local function spellPower(rank, effect, kind)
     return highest
 end
 
+local function shadowformMultiplier()
+    -- Knowing Shadowform is different from being in it. Query only readable
+    -- aura state; an unknown state must not retain a previous form's damage.
+    if not (C_Secrets and C_Secrets.ShouldSpellAuraBeSecret and C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID) then return end
+    local restricted = C_Secrets.ShouldSpellAuraBeSecret(15473)
+    if not values.Readable(restricted) or restricted ~= false then return end
+    local aura = C_UnitAuras.GetPlayerAuraBySpellID(15473)
+    if not values.Readable(aura) then return end
+    if aura == nil then return 1 end
+    if type(aura) == "table" and values.Number(aura.spellId) and aura.spellId == 15473 then return 1.10 end
+end
+
 local function magnitude(rank, effect, kind, level, share)
     if effect.talent then
         local known = talentKnown(effect.talent)
@@ -258,6 +278,16 @@ local function magnitude(rank, effect, kind, level, share)
     if kind == "absorb" and rank.absorbTalent then amount = amount * talentMultiplier(rank.absorbTalent) end
     if kind == "heal" and rank.healTalents then
         for _, id in ipairs(rank.healTalents) do amount = amount * talentMultiplier(id) end
+    end
+    if kind == "damage" then
+        if rank.damageTalents then
+            for _, id in ipairs(rank.damageTalents) do amount = amount * talentMultiplier(id) end
+        end
+        if rank.shadowform then
+            local ok, factor = pcall(shadowformMultiplier)
+            if not ok or not factor then return end
+            amount = amount * factor
+        end
     end
     return math.max(0, amount) * (effect.ticks or 1)
 end
